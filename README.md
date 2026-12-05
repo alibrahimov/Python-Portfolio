@@ -37,8 +37,6 @@ Looking for: data analyst, risk analyst, quant analyst and finance analyst roles
 | [Stochastic Calculus](Stochastic_Calculus.py) | Simulates Brownian motion and GBM (exact solution vs Euler-Maruyama) and illustrates Itô's lemma numerically. | Itô calculus, Euler-Maruyama |
 | [Yield Curve Analysis](Fixed_Income_Yield_Curve_Analysis.py) | Bond pricing, YTM, duration, convexity and DV01; bootstraps spot rates and fits a Nelson-Siegel curve. | Bootstrapping, Nelson-Siegel |
 
-Earlier exercises: [normal distribution fit](Normal_Distribution_Fit.py), [one-sample t-test](One_Sample_T-test.py), [plotting](Plots.py), [more plotting](Plots_2.py), [Python basics](Python_Fundamentals.py), [yfinance basics](Python_Fundamentals_with_YahooFinance.py).
-
 ## Running the code
 
     git clone https://github.com/alibrahimov/Python-Portfolio.git

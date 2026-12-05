@@ -2,8 +2,6 @@
 
 Finance analyst with an MSc in Finance with Data Science from UCL. I work in FP&A at Canonical and use Python for risk, forecasting and quantitative modelling. This repo collects projects I have built along the way.
 
-Looking for: data analyst, risk analyst, quant analyst and finance analyst roles.
-
 ## Projects
 
 ### Risk and portfolio construction

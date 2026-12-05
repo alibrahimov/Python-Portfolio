@@ -1,4 +1,5 @@
 # Ali Ibrahimov – Quantitative Finance & Data Projects
+![Quant CI](https://github.com/alibrahimov/Python-Portfolio/actions/workflows/quant-ci.yml/badge.svg)
 
 Finance analyst with an MSc in Finance with Data Science from UCL. I work in FP&A at Canonical and use Python for risk, forecasting and quantitative modelling. This repo collects projects I have built along the way.
 
@@ -41,6 +42,8 @@ Finance analyst with an MSc in Finance with Data Science from UCL. I work in FP&
     cd Python-Portfolio
     pip install -r requirements.txt
     python factor_model.py
+    pytest
+    docker build -t quant-portfolio
 
 Market data comes from Yahoo Finance through yfinance, so results change with the download date.
 

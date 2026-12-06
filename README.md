@@ -17,7 +17,7 @@ Finance analyst with an MSc in Finance with Data Science from UCL. I work in FP&
 
 | Project | What it does | Methods |
 | :--- | :--- | :--- |
-| [Time Series Forecasting](Forecast_Comparison_%28AR%281%29_MA%281%29_ARIMA%281%2C0%2C1%29%29.py) | Compares AR(1), MA(1) and ARIMA(1,0,1) forecasts of SPY returns by RMSE. A [PCA of large-cap tech returns](Time_Series_Plot.py) sits alongside it. | ARIMA, RMSE, PCA |
+| [Time Series Forecasting](Forecast_Comparison_%28AR%281%29_MA%281%29_ARIMA%281%2C0%2C1%29%29.py) | Compares AR(1), MA(1) and ARIMA(1,0,1) forecasts of SPY returns by RMSE. A [PCA of large-cap tech returns](archive/Time_Series_Plot.py) sits alongside it. | ARIMA, RMSE, PCA |
 | [ML Alpha Strategy](Machine_Learning_Alpha_Strategy_with_Walk-Forward_Validation.py) | Predicts next-day direction with logistic regression and a random forest using walk-forward validation, then compares CAGR, Sharpe and max drawdown. | Classification, walk-forward validation |
 | [Cross-Sectional ML Factor Model](Cross_Sectional_ML_Arbitrage) | Predicts 21-day forward returns from momentum, volatility and mean-reversion features (cross-sectional z-scores) and reports Sharpe, drawdown and information coefficient. | Random forest, feature engineering, IC |
 

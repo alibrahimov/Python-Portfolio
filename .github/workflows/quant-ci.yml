@@ -1,32 +1,36 @@
-name: Quant Infrastructure CI
+name: Quant CI
 
-# This tells GitHub to run the test every time you push code to the main branch
 on:
   push:
     branches: [ "main" ]
+  pull_request:
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
     steps:
-    # 1. Download your code onto the GitHub server
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    # 2. Install Python
-    - name: Set up Python 3.10
-      uses: actions/setup-python@v3
-      with:
-        python-version: "3.10"
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-    # 3. Install the required mathematical libraries
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install numpy pandas scipy matplotlib
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-    # 4. Run the automated unit test
-    - name: Run Black-Scholes Unit Test
-      run: |
-        cd Stochastic_Pricing_Engine
-        python -m unittest test_pricer.py
+      - name: Check that all featured scripts compile
+        run: |
+          python -m py_compile quant-portfolio-optimizer.py Fixed_Income_Yield_Curve_Analysis.py \
+            AR_GARCH_Volatility_Targeting/ar_garch_model.py \
+            AR_GARCH_Volatility_Targeting/live_signal_generator.py \
+            Cross_Sectional_ML_Arbitrage/cross_sectional_ml_factor.py \
+            Stochastic_Pricing_Engine/monte_carlo_pricer.py
+
+      - name: Run unit tests
+        run: |
+          cd Stochastic_Pricing_Engine
+          python -m pytest -q

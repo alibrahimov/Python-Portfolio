@@ -9,3 +9,4 @@ seaborn
 scipy
 cvxpy
 pybind11
+pytest

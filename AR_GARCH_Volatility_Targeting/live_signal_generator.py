@@ -10,7 +10,8 @@ from datetime import datetime
 warnings.filterwarnings("ignore")
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
-def generate_live_signal(ticker: str = "SPY", train_window: int = 756, target_vol: float = 0.10):
+def generate_live_signal(ticker: str = "SPY", train_window: int = 756, target_vol: float = 0.10,
+                         max_leverage: float = 2.0):
     logging.info(f"Fetching latest market data for {ticker}...")
     
     data = yf.download(ticker, period="4y", auto_adjust=True, progress=False)
@@ -19,7 +20,7 @@ def generate_live_signal(ticker: str = "SPY", train_window: int = 756, target_vo
         logging.error("Failed to fetch data from Yahoo Finance. Check your internet connection.")
         return
         
-    returns = np.log(data["Close"]).diff().dropna()
+    returns = np.log(data["Close"].squeeze()).diff().dropna()
     
     recent_returns = returns.iloc[-train_window:]
     latest_date = recent_returns.index[-1].date()
@@ -34,9 +35,11 @@ def generate_live_signal(ticker: str = "SPY", train_window: int = 756, target_vo
     garch = arch_model(recent_returns * 100, vol="Garch", p=1, q=1)
     garch_fit = garch.fit(disp="off")
     
-    vol_forecast = np.sqrt(garch_fit.forecast(horizon=1).variance.values[-1, 0]) / 100
+    # GARCH gives next-day (daily) volatility; annualise it before comparing with the annual target
+    daily_vol = np.sqrt(garch_fit.forecast(horizon=1).variance.values[-1, 0]) / 100
+    vol_forecast = daily_vol * np.sqrt(252)
     
-    position_size = direction * (target_vol / vol_forecast)
+    position_size = direction * min(target_vol / vol_forecast, max_leverage)
     
     print("\n" + "="*55)
     print(f" LIVE OOS TRADING SIGNAL FOR {ticker}")

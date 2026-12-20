@@ -24,13 +24,12 @@ jobs:
 
       - name: Check that all featured scripts compile
         run: |
-          python -m py_compile quant-portfolio-optimizer.py Fixed_Income_Yield_Curve_Analysis.py \
+          python -m py_compile Portfolio_Optimizer/portfolio_optimizer.py \
+            Yield_Curve_Analysis/yield_curve_analysis.py \
             AR_GARCH_Volatility_Targeting/ar_garch_model.py \
             AR_GARCH_Volatility_Targeting/live_signal_generator.py \
             Cross_Sectional_ML_Arbitrage/cross_sectional_ml_factor.py \
             Stochastic_Pricing_Engine/monte_carlo_pricer.py
 
       - name: Run unit tests
-        run: |
-          cd Stochastic_Pricing_Engine
-          python -m pytest -q
+        run: python -m pytest -q
